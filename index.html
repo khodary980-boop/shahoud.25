@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حــبــيــب ايــامــي ♥</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { min-height: 100vh; background: linear-gradient(145deg, #fff0f6 0%, #ffe0ec 55%, #ffc9de 100%); color: #3d1527; overflow-x: hidden; }
+    #lockScreen { min-height: 100vh; background: linear-gradient(155deg, #ff7aa2 0%, #e91e63 55%, #7b0b3c 100%); display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .envelope-card { width: 100%; max-width: 375px; background: #ffd6e6; border: 2.5px solid #e5be53; border-radius: 24px; padding: 22px 18px; box-shadow: 0 22px 48px rgba(55, 0, 20, 0.38); text-align: center; }
+    .open-btn { width: 100%; background: linear-gradient(180deg, #ff9ebb 0%, #f06292 100%); border: 2px solid #e5be53; border-radius: 18px; padding: 26px 14px; cursor: pointer; color: #5c0932; box-shadow: 0 10px 22px rgba(136, 14, 79, 0.22); user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+    .seal { width: 66px; height: 66px; margin: 0 auto 12px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff6cc, #d4af37 72%, #8a6610); display: flex; align-items: center; justify-content: center; font-size: 28px; border: 2px solid #fff9e0; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2); }
+    .open-title { font-size: 1.35rem; font-weight: 800; pointer-events: none; }
+    .open-sub { font-size: 0.9rem; font-weight: 700; margin-top: 5px; color: #7d1145; pointer-events: none; }
+    #paperBox { display: none; background: #fffdf9; border: 1.5px solid #e5be53; border-radius: 18px; padding: 22px 16px; margin-top: 6px; box-shadow: 0 12px 26px rgba(70, 0, 28, 0.18); }
+    .pass-input { width: 100%; padding: 12px 15px; border-radius: 50px; border: 2px solid #f48fb1; font-size: 1rem; font-weight: 700; text-align: center; color: #880e4f; outline: none; margin-bottom: 12px; background: #ffffff; }
+    .pass-input:focus { border-color: #c2185b; }
+    .submit-btn { width: 100%; padding: 12px 18px; border: none; border-radius: 50px; background: linear-gradient(135deg, #ec407a, #9c0d48); color: #ffffff; font-size: 1rem; font-weight: 800; cursor: pointer; box-shadow: 0 8px 18px rgba(194, 24, 91, 0.3); }
+    .err-msg { color: #c62828; font-size: 0.92rem; font-weight: 800; margin-top: 10px; min-height: 22px; }
+    #mainPage { display: none; max-width: 540px; margin: 0 auto; padding: 26px 16px 46px; }
+    #mainPage.active { display: block; }
+    .header { text-align: center; margin-bottom: 22px; }
+    .title { font-size: 1.8rem; font-weight: 800; color: #b51256; margin-bottom: 8px; }
+    .counter-head { font-size: 1.15rem; font-weight: 700; color: #7b1fa2; margin-bottom: 14px; }
+    .counter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .counter-item { background: rgba(255, 255, 255, 0.96); border-radius: 16px; padding: 12px 6px; text-align: center; box-shadow: 0 10px 24px rgba(194, 24, 91, 0.13); border: 1px solid rgba(255, 182, 193, 0.75); }
+    .num { font-size: 1.5rem; font-weight: 800; color: #c2185b; }
+    .lbl { font-size: 0.85rem; font-weight: 700; color: #7c4d61; }
+    .music-card { background: linear-gradient(135deg, #fffafd 0%, #ffe8f1 55%, #fff5e2 100%); border-radius: 60px; padding: 10px 14px; margin: 22px 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 14px 30px rgba(194, 24, 91, 0.19), inset 0 0 0 1.6px rgba(212, 175, 55, 0.7); }
+    .disc { position: relative; width: 64px; height: 64px; border-radius: 50%; padding: 3px; background: conic-gradient(#ff5c8a, #d4af37, #c2185b, #f7df8b, #ff5c8a); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .disc img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; animation: spinDisc 7s linear infinite; animation-play-state: paused; }
+    .disc.spinning img { animation-play-state: running; }
+    .disc-dot { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: #ffffff; border: 2px solid #c2185b; z-index: 2; }
+    @keyframes spinDisc { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .music-name { flex: 1; text-align: center; font-size: 0.98rem; font-weight: 800; color: #880e4f; }
+    .music-btn { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid #fff1bd; background: linear-gradient(135deg, #ec407a, #880e4f); color: #ffffff; font-size: 1.05rem; cursor: pointer; flex-shrink: 0; }
+    .cards { display: flex; flex-direction: column; gap: 22px; }
+    .card { background: rgba(255, 255, 255, 0.96); border-radius: 22px; overflow: hidden; box-shadow: 0 12px 28px rgba(194, 24, 91, 0.14); border: 1.5px solid rgba(255, 182, 193, 0.72); }
+    .card img, .card video { width: 100%; display: block; }
+    .card video { background: #1a0610; }
+    .card-text { padding: 16px 18px; text-align: center; font-size: 1.05rem; font-weight: 700; line-height: 1.85; color: #4a1830; border-top: 2px solid #fce4ec; white-space: pre-line; }
+    .footer { margin-top: 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .wa-btn { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #25D366, #128C7E); color: #ffffff; text-decoration: none; padding: 13px 28px; border-radius: 50px; font-size: 1.02rem; font-weight: 800; box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3); }
+    .sign { background: rgba(255, 255, 255, 0.94); border: 1.5px solid rgba(212, 175, 55, 0.6); border-radius: 24px; padding: 14px 26px; font-size: 1.05rem; font-weight: 800; line-height: 1.8; color: #880e4f; }
+  </style>
+</head>
+<body>
+
+  <section id="lockScreen">
+    <div class="envelope-card">
+      <button type="button" class="open-btn" id="openBtn" onclick="openEnvelope()">
+        <div class="seal">💌</div>
+        <div class="open-title">دوسي هنا يا 𝑨𝒃𝒅𝒐𝒖</div>
+        <div class="open-sub">اضغطي لفتح الظرف ✨💖</div>
+      </button>
+
+      <div id="paperBox">
+        <input type="password" id="passInput" class="pass-input" placeholder="𝑨𝒃𝒅𝒐𝒖" autocomplete="off" onkeydown="if(event.key==='Enter') checkPassword()" />
+        <button type="button" class="submit-btn" onclick="checkPassword()">دوس هنا يا عبودي</button>
+        <div id="errMsg" class="err-msg"></div>
+      </div>
+    </div>
+  </section>
+
+  <main id="mainPage">
+    <header class="header">
+      <h1 class="title">✨ حــبــيــب ايــامــي ♥</h1>
+      <div class="counter-head">مــع بــعــض لاخر العمر 🤍✨</div>
+      <div class="counter-grid">
+        <div class="counter-item"><div class="num" id="sec">00</div><div class="lbl">ثانية</div></div>
+        <div class="counter-item"><div class="num" id="min">00</div><div class="lbl">دقيقة</div></div>
+        <div class="counter-item"><div class="num" id="hr">00</div><div class="lbl">ساعة</div></div>
+        <div class="counter-item"><div class="num" id="day">00</div><div class="lbl">يوم</div></div>
+      </div>
+    </header>
+
+    <section class="music-card">
+      <div class="disc" id="disc">
+        <img src="IMG-20261223-WA0024.jpg" alt="صورة القرص" />
+        <div class="disc-dot"></div>
+      </div>
+      <div class="music-name">وأنت معايا.. لـ 𝑨𝒃𝒅𝒐𝒖 ♥</div>
+      <button type="button" class="music-btn" id="musicBtn" onclick="toggleAudio()">▶</button>
+      <audio id="audio" src="wentamaaya.mp3" loop preload="auto"></audio>
+    </section>
+
+    <section class="cards">
+      <article class="card">
+        <video class="story-video" controls playsinline preload="none">
+          <source src="lv_7719127206554848530_20261223201218.mp4" type="video/mp4" />
+        </video>
+        <p class="card-text">حبك سكني وموطني وإلهامي</p>
+      </article>
+
+      <article class="card">
+        <video class="story-video" controls playsinline preload="none">
+          <source src="lv_7693873573030677778_20261223201846.mp4" type="video/mp4" />
+        </video>
+        <p class="card-text">سأظل أحبك ولو طال انتظاري، فإن لم تكن قدري فأنت اختياري.</p>
+      </article>
+
+      <article class="card">
+        <img src="IMG-20261223-WA0024.jpg" alt="صورة 1" />
+        <p class="card-text">أعرف طريقًا مختصرًا للقمر، يمر عبر ضحكتك</p>
+      </article>
+
+      <article class="card">
+        <img src="IMG-20261223-WA0015.jpg" alt="صورة 2" />
+        <p class="card-text">اخترتك اليوم وبكرة وبعده، لأن قلبي معك لقى وعده</p>
+      </article>
+
+      <article class="card">
+        <img src="IMG-20261223-WA0010.jpg" alt="صورة 3" />
+        <p class="card-text">في وجودك أجد عالمي، وأنت اللغة التي أتقنها.</p>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <a href="https://api.whatsapp.com/send?phone=+201155852870&text=%D8%B9%D8%A7%D9%88%D8%B2%D8%A9%20%D8%B2%D9%8A%20Abdou" target="_blank" rel="noopener noreferrer" class="wa-btn">
+        <span>تواصل واتساب 💬💚</span>
+      </a>
+      <div class="sign">من 𝑺𝒉𝒂𝒉𝒐𝒖𝒅𝒂 لـــ 𝑨𝒃𝒅𝒐𝒖<br />تصميم 𝑯𝒐𝒔𝒔𝒂𝒎</div>
+    </footer>
+  </main>
+
+  <script>
+    var audio = document.getElementById('audio');
+    var musicBtn = document.getElementById('musicBtn');
+    var disc = document.getElementById('disc');
+    var musicName = document.querySelector('.music-name');
+    var videos = document.querySelectorAll('.story-video');
+
+    audio.addEventListener('error', function () {
+      if (musicName) musicName.textContent = 'تأكد من رفع wentamaaya.mp3 بنفس الاسم';
+      pauseAudioUI();
+    });
+
+    function openEnvelope() {
+      document.getElementById('openBtn').style.display = 'none';
+      document.
