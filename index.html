@@ -50,15 +50,15 @@
 
   <section id="lockScreen">
     <div class="envelope-card">
-      <button type="button" class="open-btn" id="openBtn" onclick="openEnvelope()">
+      <button type="button" class="open-btn" id="openBtn">
         <div class="seal">💌</div>
-        <div class="open-title">دوسي هنا يا 𝑨𝒃𝒅𝒐𝒖</div>
-        <div class="open-sub">اضغطي لفتح الظرف ✨💖</div>
+        <div class="open-title">دوس هنا يا 𝑨𝒃𝒅𝒐𝒖</div>
+        <div class="open-sub">اضغط لفتح الظرف ✨💖</div>
       </button>
 
       <div id="paperBox">
-        <input type="password" id="passInput" class="pass-input" placeholder="𝑨𝒃𝒅𝒐𝒖" autocomplete="off" onkeydown="if(event.key==='Enter') checkPassword()" />
-        <button type="button" class="submit-btn" onclick="checkPassword()">دوس هنا يا عبودي</button>
+        <input type="password" id="passInput" class="pass-input" placeholder="𝑨𝒃𝒅𝒐𝒖" autocomplete="off" />
+        <button type="button" class="submit-btn" id="submitBtn">دوس هنا يا عبودي</button>
         <div id="errMsg" class="err-msg"></div>
       </div>
     </div>
@@ -82,7 +82,7 @@
         <div class="disc-dot"></div>
       </div>
       <div class="music-name">وأنت معايا.. لـ 𝑨𝒃𝒅𝒐𝒖 ♥</div>
-      <button type="button" class="music-btn" id="musicBtn" onclick="toggleAudio()">▶</button>
+      <button type="button" class="music-btn" id="musicBtn">▶</button>
       <audio id="audio" src="wentamaaya.mp3" loop preload="auto"></audio>
     </section>
 
@@ -126,17 +126,50 @@
   </main>
 
   <script>
-    var audio = document.getElementById('audio');
-    var musicBtn = document.getElementById('musicBtn');
-    var disc = document.getElementById('disc');
-    var musicName = document.querySelector('.music-name');
-    var videos = document.querySelectorAll('.story-video');
+    (function () {
+      var openBtn = document.getElementById('openBtn');
+      var paperBox = document.getElementById('paperBox');
+      var passInput = document.getElementById('passInput');
+      var submitBtn = document.getElementById('submitBtn');
+      var errMsg = document.getElementById('errMsg');
+      var lockScreen = document.getElementById('lockScreen');
+      var mainPage = document.getElementById('mainPage');
+      var audio = document.getElementById('audio');
+      var musicBtn = document.getElementById('musicBtn');
+      var disc = document.getElementById('disc');
+      var musicName = document.querySelector('.music-name');
+      var videos = document.querySelectorAll('.story-video');
+      var openedOnce = false;
 
-    audio.addEventListener('error', function () {
-      if (musicName) musicName.textContent = 'تأكد من رفع wentamaaya.mp3 بنفس الاسم';
-      pauseAudioUI();
-    });
+      function openEnvelope(e) {
+        if (e && e.preventDefault) e.preventDefault();
+        if (openedOnce) return;
+        openedOnce = true;
+        openBtn.style.display = 'none';
+        paperBox.style.display = 'block';
+        setTimeout(function () {
+          passInput.focus();
+          openedOnce = false;
+        }, 120);
+      }
 
-    function openEnvelope() {
-      document.getElementById('openBtn').style.display = 'none';
-      document.
+      openBtn.addEventListener('click', openEnvelope);
+      openBtn.addEventListener('touchend', openEnvelope, { passive: false });
+
+      audio.addEventListener('error', function () {
+        if (musicName) musicName.textContent = 'تأكد من رفع wentamaaya.mp3 بنفس الاسم';
+        pauseAudioUI();
+      });
+
+      function pauseAudioUI() {
+        musicBtn.textContent = '▶';
+        disc.classList.remove('spinning');
+      }
+
+      function playAudio() {
+        try {
+          videos.forEach(function (vid) { if (!vid.paused) vid.pause(); });
+          audio.load();
+          var p = audio.play();
+          if (p && p.then) {
+            p.then(function () { musicBtn.textContent = '❚
